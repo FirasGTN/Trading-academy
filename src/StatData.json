@@ -1,0 +1,357 @@
+{
+  "users": [
+    {
+      "uid": "admin_001",
+      "name": "Firas Admin",
+      "email": "admin@tradeacademypro.com",
+      "role": "admin",
+      "enrolledCourses": [],
+      "wishlist": [],
+      "createdAt": "2026-04-28T14:30:00.000Z",
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "uid": "student_001",
+      "name": "David Johnson",
+      "email": "david.johnson@gmail.com",
+      "role": "student",
+      "enrolledCourses": ["forex-mastery", "risk-management-pro"],
+      "wishlist": ["price-action-elite"],
+      "createdAt": "2026-04-28T14:30:00.000Z",
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "uid": "student_002",
+      "name": "Sarah Okeke",
+      "email": "sarah.okeke@gmail.com",
+      "role": "student",
+      "enrolledCourses": ["crypto-swing", "forex-mastery"],
+      "wishlist": [],
+      "createdAt": "2026-04-28T14:30:00.000Z",
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "uid": "student_003",
+      "name": "Michael Thompson",
+      "email": "m.thompson@gmail.com",
+      "role": "student",
+      "enrolledCourses": ["price-action-elite"],
+      "wishlist": ["macro-trading-bootcamp"],
+      "createdAt": "2026-04-28T14:30:00.000Z",
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "uid": "student_004",
+      "name": "Amina Bello",
+      "email": "amina.bello@gmail.com",
+      "role": "student",
+      "enrolledCourses": ["macro-trading-bootcamp", "crypto-swing"],
+      "wishlist": ["risk-management-pro"],
+      "createdAt": "2026-04-28T14:30:00.000Z",
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": "forex-mastery",
+      "title": "Forex Market Mastery",
+      "description": "A complete Forex framework from structure to execution and trade management.",
+      "price": 299,
+      "category": "Forex",
+      "thumbnail": "https://res.cloudinary.com/demo/image/upload/v1713901201/tradecourses/forex-mastery.jpg",
+      "difficulty": "Intermediate",
+      "lessonsCount": 4,
+      "progress": {},
+      "instructor": {
+        "name": "James Okafor",
+        "role": "Senior Forex Strategist",
+        "bio": "Former prop desk trader focused on systematic FX execution."
+      },
+      "lessons": [
+        {
+          "id": "fx-l1",
+          "title": "Market Structure Fundamentals",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/fx-l1.mp4",
+          "notes": "BOS, CHOCH, premium/discount, directional bias.",
+          "resources": [
+            {
+              "name": "Structure Checklist.pdf",
+              "url": "https://res.cloudinary.com/demo/raw/upload/v1713901201/tradecourses/structure-checklist.pdf"
+            }
+          ]
+        },
+        {
+          "id": "fx-l2",
+          "title": "Session Timing and Liquidity Windows",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/fx-l2.mp4",
+          "notes": "London and NY windows, volatility context.",
+          "resources": []
+        },
+        {
+          "id": "fx-l3",
+          "title": "Entry Models and Confirmation",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/fx-l3.mp4",
+          "notes": "Displacement, imbalance, reaction zones.",
+          "resources": []
+        },
+        {
+          "id": "fx-l4",
+          "title": "Risk Model and Position Sizing",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/fx-l4.mp4",
+          "notes": "Fixed-risk models and R:R targets.",
+          "resources": []
+        }
+      ],
+      "createdAt": "2026-04-28T14:30:00.000Z",
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "crypto-swing",
+      "title": "Crypto Swing Blueprint",
+      "description": "Build high-probability swing setups using cycle analysis and momentum confluence.",
+      "price": 249,
+      "category": "Crypto",
+      "thumbnail": "https://res.cloudinary.com/demo/image/upload/v1713901201/tradecourses/crypto-swing.jpg",
+      "difficulty": "Beginner",
+      "lessonsCount": 4,
+      "progress": {},
+      "instructor": {
+        "name": "Anita Bello",
+        "role": "Crypto Market Analyst",
+        "bio": "Specializes in trend continuation and reversal swing setups."
+      },
+      "lessons": [
+        {
+          "id": "cs-l1",
+          "title": "Crypto Market Cycles",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/cs-l1.mp4",
+          "notes": "Accumulation, markup, distribution, markdown.",
+          "resources": []
+        },
+        {
+          "id": "cs-l2",
+          "title": "Momentum and Relative Strength",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/cs-l2.mp4",
+          "notes": "Momentum filters and strength rotation.",
+          "resources": []
+        },
+        {
+          "id": "cs-l3",
+          "title": "Confluence Entry Strategy",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/cs-l3.mp4",
+          "notes": "Trend + structure + key levels.",
+          "resources": []
+        },
+        {
+          "id": "cs-l4",
+          "title": "Swing Trade Journal System",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/cs-l4.mp4",
+          "notes": "Track and review decision quality.",
+          "resources": [
+            {
+              "name": "Crypto Journal Template.xlsx",
+              "url": "https://res.cloudinary.com/demo/raw/upload/v1713901201/tradecourses/crypto-journal-template.xlsx"
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-04-28T14:30:00.000Z",
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "price-action-elite",
+      "title": "Price Action Elite",
+      "description": "Advanced price action system for liquidity mapping, structure shifts, and precision execution.",
+      "price": 349,
+      "category": "Price Action",
+      "thumbnail": "https://res.cloudinary.com/demo/image/upload/v1713901201/tradecourses/price-action-elite.jpg",
+      "difficulty": "Advanced",
+      "lessonsCount": 4,
+      "progress": {},
+      "instructor": {
+        "name": "Tunde Ibrahim",
+        "role": "Price Action Mentor",
+        "bio": "Mentors experienced traders on institutional-style execution."
+      },
+      "lessons": [
+        {
+          "id": "pa-l1",
+          "title": "Liquidity Architecture",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/pa-l1.mp4",
+          "notes": "Map buy-side and sell-side liquidity pools.",
+          "resources": []
+        },
+        {
+          "id": "pa-l2",
+          "title": "False Breaks and Traps",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/pa-l2.mp4",
+          "notes": "Filter fake breakouts and stop runs.",
+          "resources": []
+        },
+        {
+          "id": "pa-l3",
+          "title": "Refined Entry Timing",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/pa-l3.mp4",
+          "notes": "Lower timeframe confirmation logic.",
+          "resources": []
+        },
+        {
+          "id": "pa-l4",
+          "title": "Advanced Case Studies",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/pa-l4.mp4",
+          "notes": "Winning and losing trade breakdowns.",
+          "resources": []
+        }
+      ],
+      "createdAt": "2026-04-28T14:30:00.000Z",
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "macro-trading-bootcamp",
+      "title": "Macro Trading Bootcamp",
+      "description": "Trade macro narratives using rates, inflation, and intermarket correlation.",
+      "price": 399,
+      "category": "Forex",
+      "thumbnail": "https://res.cloudinary.com/demo/image/upload/v1713901201/tradecourses/macro-bootcamp.jpg",
+      "difficulty": "Advanced",
+      "lessonsCount": 3,
+      "progress": {},
+      "instructor": {
+        "name": "Daniel Wright",
+        "role": "Macro Strategist",
+        "bio": "Covers monetary policy and global macro positioning."
+      },
+      "lessons": [
+        {
+          "id": "mb-l1",
+          "title": "Macro Narrative Building",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/mb-l1.mp4",
+          "notes": "Build directional bias from macro drivers.",
+          "resources": []
+        },
+        {
+          "id": "mb-l2",
+          "title": "Economic Calendar Execution",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/mb-l2.mp4",
+          "notes": "Pre-event planning and execution rules.",
+          "resources": []
+        },
+        {
+          "id": "mb-l3",
+          "title": "Intermarket Correlation Playbook",
+          "videoUrl": "https://res.cloudinary.com/demo/video/upload/v1713901201/tradecourses/mb-l3.mp4",
+          "notes": "Use DXY, bonds, and equities as context.",
+          "resources": [
+            {
+              "name": "Macro Playbook Template.pdf",
+              "url": "https://res.cloudinary.com/demo/raw/upload/v1713901201/tradecourses/macro-playbook.pdf"
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-04-28T14:30:00.000Z",
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    }
+  ],
+  "progress": [
+    {
+      "id": "progress_001",
+      "userId": "student_001",
+      "courseId": "forex-mastery",
+      "completedLessons": ["fx-l1", "fx-l2", "fx-l3"],
+      "percentComplete": 75,
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "progress_002",
+      "userId": "student_001",
+      "courseId": "risk-management-pro",
+      "completedLessons": ["rm-l1", "rm-l2"],
+      "percentComplete": 50,
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "progress_003",
+      "userId": "student_002",
+      "courseId": "crypto-swing",
+      "completedLessons": ["cs-l1", "cs-l2", "cs-l3", "cs-l4"],
+      "percentComplete": 100,
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "progress_004",
+      "userId": "student_003",
+      "courseId": "price-action-elite",
+      "completedLessons": ["pa-l1", "pa-l2"],
+      "percentComplete": 50,
+      "updatedAt": "2026-04-28T14:30:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "order_1001",
+      "userId": "student_001",
+      "courseId": "forex-mastery",
+      "paymentStatus": "paid",
+      "amount": 299,
+      "paymentGateway": "stripe",
+      "createdAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "order_1002",
+      "userId": "student_002",
+      "courseId": "crypto-swing",
+      "paymentStatus": "paid",
+      "amount": 249,
+      "paymentGateway": "paypal",
+      "createdAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "order_1003",
+      "userId": "student_003",
+      "courseId": "price-action-elite",
+      "paymentStatus": "paid",
+      "amount": 349,
+      "paymentGateway": "stripe",
+      "createdAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "order_1004",
+      "userId": "student_004",
+      "courseId": "macro-trading-bootcamp",
+      "paymentStatus": "paid",
+      "amount": 399,
+      "paymentGateway": "stripe",
+      "createdAt": "2026-04-28T14:30:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review_001",
+      "userId": "student_001",
+      "courseId": "forex-mastery",
+      "studentName": "David Johnson",
+      "rating": 5,
+      "review": "Clear structure and practical execution rules. Massive improvement in consistency.",
+      "createdAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "review_002",
+      "userId": "student_002",
+      "courseId": "crypto-swing",
+      "studentName": "Sarah Okeke",
+      "rating": 5,
+      "review": "Best beginner crypto course I have taken. The journal template is excellent.",
+      "createdAt": "2026-04-28T14:30:00.000Z"
+    },
+    {
+      "id": "review_003",
+      "userId": "student_003",
+      "courseId": "price-action-elite",
+      "studentName": "Michael Thompson",
+      "rating": 4,
+      "review": "Advanced but very useful. Liquidity and trap modules are the standout sections.",
+      "createdAt": "2026-04-28T14:30:00.000Z"
+    }
+  ]
+}

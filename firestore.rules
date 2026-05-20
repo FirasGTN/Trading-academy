@@ -1,0 +1,230 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* =========================
+       🔐 HELPERS
+    ========================== */
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function userDoc(id) {
+      return get(/databases/$(database)/documents/users/$(id));
+    }
+
+    function userData(id) {
+      return userDoc(id).data;
+    }
+
+    function isSelf(id) {
+      return signedIn() && uid() == id;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        (
+          request.auth.token.admin == true ||
+          (exists(/databases/$(database)/documents/users/$(uid())) &&
+           userData(uid()).role == "admin")
+        );
+    }
+
+    function isOwner(field) {
+      return signedIn() && request.resource.data[field] == uid();
+    }
+
+    function onlyFields(allowed) {
+      return request.resource.data.keys().hasOnly(allowed);
+    }
+
+    function isValidLangField(value) {
+      return value is string || value is map;
+    }
+
+
+    /* =========================
+       👤 USERS
+    ========================== */
+
+    match /users/{userId} {
+
+      allow read: if isSelf(userId) || isAdmin();
+
+      /* CREATE USER (SIGNUP) */
+      allow create: if isSelf(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.role == "student"
+        && request.resource.data.enrolledCourses is list
+        && onlyFields([
+          "uid",
+          "name",
+          "email",
+          "role",
+          "enrolledCourses",
+          "wishlist",
+          "createdAt",
+          "updatedAt"
+        ]);
+
+      /* UPDATE USER */
+      allow update: if isSelf(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.enrolledCourses is list
+        && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly([
+              "name",
+              "wishlist",
+              "enrolledCourses",
+              "updatedAt"
+            ]);
+
+      allow delete: if isAdmin();
+    }
+
+
+    /* =========================
+       📚 COURSES
+    ========================== */
+
+    match /courses/{courseId} {
+
+      allow read: if true;
+
+      allow create, update: if isAdmin()
+        && request.resource.data.price is number
+        && request.resource.data.category is string
+        && request.resource.data.modules is list
+        && request.resource.data.difficulty is string
+        && isValidLangField(request.resource.data.title)
+        && isValidLangField(request.resource.data.description)
+        && (!("rating" in request.resource.data) ||
+            request.resource.data.rating is number)
+        && (!("students" in request.resource.data) ||
+            request.resource.data.students is int)
+        && size(request.resource.data) < 10;
+
+      allow delete: if isAdmin();
+    }
+
+
+    /* =========================
+       📈 PROGRESS
+    ========================== */
+
+    match /progress/{progressId} {
+
+      allow read: if isAdmin() ||
+        (signedIn() && resource.data.userId == uid());
+
+      allow create, update: if signedIn()
+        && request.resource.data.userId == uid()
+        && request.resource.data.courseId is string
+        && request.resource.data.completedLessons is list
+        && request.resource.data.percentComplete is int
+        && request.resource.data.percentComplete >= 0
+        && request.resource.data.percentComplete <= 100
+        && onlyFields([
+          "userId",
+          "courseId",
+          "completedLessons",
+          "percentComplete",
+          "createdAt",
+          "updatedAt"
+        ]);
+
+      allow delete: if isAdmin() ||
+        resource.data.userId == uid();
+    }
+
+
+    /* =========================
+       💳 ORDERS (PAYMENTS SAFE)
+    ========================== */
+
+    match /orders/{orderId} {
+
+      allow read: if isAdmin() ||
+        (signedIn() && resource.data.userId == uid());
+
+      /* CREATE ORDER */
+      allow create: if signedIn()
+        && request.resource.data.userId == uid()
+        && request.resource.data.courseId is string
+        && request.resource.data.amount is number
+        && request.resource.data.paymentStatus == "pending"
+        && request.resource.data.paymentMethod in ["nowpayments", "d17"];
+
+      /* UPDATE ORDER (PAYMENT STEP ONLY) */
+      allow update: if isAdmin()
+        || (
+          signedIn()
+          && resource.data.userId == uid()
+          && resource.data.paymentStatus == "pending"
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.courseId == resource.data.courseId
+          && request.resource.data.amount == resource.data.amount
+          && request.resource.data.diff(resource.data)
+              .affectedKeys()
+              .hasOnly([
+                "nowPaymentId",
+                "nowPaymentInvoiceUrl",
+                "paymentStatus",
+                "updatedAt"
+              ])
+        );
+
+      allow delete: if isAdmin();
+    }
+
+
+    /* =========================
+       ⭐ REVIEWS
+    ========================== */
+
+    match /reviews/{reviewId} {
+
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.userId == uid()
+        && request.resource.data.courseId is string
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.review is string
+        && isEnrolled(request.resource.data.courseId);
+
+      allow update, delete: if isAdmin()
+        || (signedIn() && resource.data.userId == uid());
+    }
+
+
+    /* =========================
+       ❤️ WISHLISTS
+    ========================== */
+
+    match /wishlists/{wishlistId} {
+
+      allow read, write: if signedIn()
+        && (wishlistId == uid() || isAdmin());
+    }
+
+
+    /* =========================
+       🚫 DEFAULT DENY
+    ========================== */
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

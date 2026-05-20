@@ -1,0 +1,504 @@
+{
+  "category": "fundamental",
+  "description": {
+    "fr": "Introduction complète au trading couvrant les concepts fondamentaux, les types de marchés, les unités de temps, le profil du trader et les mécanismes de marché.",
+    "en": "Complete introduction to trading covering core concepts, market types, time frames, trader profile, and market mechanics.",
+    "ar": "مقدمة شاملة في التداول تغطي المفاهيم الأساسية وأنواع الأسواق والأطر الزمنية وملف المتداول وآليات السوق."
+  },
+  "price": 10,
+  "thumbnail": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80",
+  "title": {
+    "fr": "Introduction au Trading",
+    "en": "Introduction to Trading",
+    "ar": "مقدمة في التداول"
+  },
+  "languages": ["fr", "en", "ar"],
+  "modules": [
+    {
+      "id": "introduction-au-trading",
+      "title": {
+        "fr": "Introduction au Trading",
+        "en": "Introduction to Trading",
+        "ar": "مقدمة في التداول"
+      },
+      "lessons": [
+        {
+          "title": {
+            "fr": "I - Trading",
+            "en": "I - Trading",
+            "ar": "I - التداول"
+          },
+          "slug": "trading",
+          "content": [
+            {
+              "id": "trading-h1",
+              "type": "heading",
+              "text": {
+                "fr": "1 - Définition",
+                "en": "1 - Definition",
+                "ar": "1 - التعريف"
+              }
+            },
+            {
+              "id": "def-para-1",
+              "type": "paragraph",
+              "text": {
+                "fr": "Le trading est une activité qui consiste à effectuer des transactions (achat/vente) d'actifs financiers afin de générer des bénéfices ou des pertes.",
+                "en": "Trading is an activity that involves buying and selling financial assets in order to generate profits or losses.",
+                "ar": "التداول هو نشاط يتمثل في إجراء معاملات (شراء/بيع) للأصول المالية بهدف تحقيق أرباح أو خسائر."
+              }
+            },
+            {
+              "id": "trading-h2",
+              "type": "heading",
+              "text": {
+                "fr": "2 - Les types de trading",
+                "en": "2 - Types of Trading",
+                "ar": "2 - أنواع التداول"
+              }
+            },
+            {
+              "id": "types-list-1",
+              "type": "list",
+              "items": {
+                "fr": [
+                  "Day trading : le trader ouvre et ferme des positions dans la même journée.",
+                  "Swing trading : le trader garde ses positions pendant plusieurs jours ou semaines.",
+                  "Trading de position : le trader conserve ses positions à long terme (semaines à années).",
+                  "Scalping : trading très rapide visant de petits profits sur de très courts mouvements de prix."
+                ],
+                "en": [
+                  "Day trading: the trader opens and closes positions within the same day.",
+                  "Swing trading: the trader holds positions for several days or weeks.",
+                  "Position trading: the trader holds positions long term (weeks to years).",
+                  "Scalping: very fast trading aiming for small profits on very short price movements."
+                ],
+                "ar": [
+                  "التداول اليومي: يفتح المتداول ويغلق مراكزه في نفس اليوم.",
+                  "تداول السوينغ: يحتفظ المتداول بمراكزه لأيام أو أسابيع.",
+                  "تداول المراكز: يحتفظ المتداول بمراكزه على المدى البعيد (أسابيع إلى سنوات).",
+                  "السكالبينغ: تداول سريع جداً يهدف لأرباح صغيرة على تحركات سعرية قصيرة جداً."
+                ]
+              }
+            },
+            {
+              "id": "trading-h3",
+              "type": "heading",
+              "text": {
+                "fr": "3 - Les unités de temps (Time Frames)",
+                "en": "3 - Time Frames",
+                "ar": "3 - الأطر الزمنية"
+              }
+            },
+            {
+              "id": "tf-note-1",
+              "type": "paragraph",
+              "text": {
+                "fr": "(Y : année, M : mois, W : semaine, D : jour, H : heure, m : minute, S : seconde)\nLe choix de l'unité de temps dépend de votre style de trading :",
+                "en": "(Y: year, M: month, W: week, D: day, H: hour, m: minute, S: second)\nThe choice of time frame depends on your trading style:",
+                "ar": "(Y: سنة، M: شهر، W: أسبوع، D: يوم، H: ساعة، m: دقيقة، S: ثانية)\nيعتمد اختيار الإطار الزمني على أسلوب التداول:"
+              }
+            },
+            {
+              "id": "tf-table-1",
+              "type": "table",
+              "headers": {
+                "fr": ["Style", "Rôle", "Unité de temps"],
+                "en": ["Style", "Role", "Time Frame"],
+                "ar": ["الأسلوب", "الدور", "الإطار الزمني"]
+              },
+              "rows": {
+                "fr": [
+                  ["Scalping", "Entrée", "M1"],
+                  ["Scalping", "Tendance", "M5 ou M15"],
+                  ["Day Trading", "Tendance", "H4"],
+                  ["Day Trading", "Structure", "H1"],
+                  ["Day Trading", "Entrée", "M15"],
+                  ["Swing Trading", "Tendance", "D1"],
+                  ["Swing Trading", "Entrée", "H4"]
+                ],
+                "en": [
+                  ["Scalping", "Entry", "M1"],
+                  ["Scalping", "Trend", "M5 or M15"],
+                  ["Day Trading", "Trend", "H4"],
+                  ["Day Trading", "Structure", "H1"],
+                  ["Day Trading", "Entry", "M15"],
+                  ["Swing Trading", "Trend", "D1"],
+                  ["Swing Trading", "Entry", "H4"]
+                ],
+                "ar": [
+                  ["السكالبينغ", "دخول", "M1"],
+                  ["السكالبينغ", "اتجاه", "M5 أو M15"],
+                  ["التداول اليومي", "اتجاه", "H4"],
+                  ["التداول اليومي", "هيكل", "H1"],
+                  ["التداول اليومي", "دخول", "M15"],
+                  ["تداول السوينغ", "اتجاه", "D1"],
+                  ["تداول السوينغ", "دخول", "H4"]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "II - Trader",
+            "en": "II - Trader",
+            "ar": "II - المتداول"
+          },
+          "slug": "trader",
+          "content": [
+            {
+              "id": "trader-h1",
+              "type": "heading",
+              "text": {
+                "fr": "1 - Définition",
+                "en": "1 - Definition",
+                "ar": "1 - التعريف"
+              }
+            },
+            {
+              "id": "trader-para-1",
+              "type": "paragraph",
+              "text": {
+                "fr": "Un trader est une personne qui effectue des opérations d'achat et de vente d'actifs financiers (devises, actions, etc.).",
+                "en": "A trader is a person who performs buy and sell operations on financial assets (currencies, stocks, etc.).",
+                "ar": "المتداول هو شخص يقوم بعمليات شراء وبيع الأصول المالية (العملات والأسهم وغيرها)."
+              }
+            },
+            {
+              "id": "trader-h2",
+              "type": "heading",
+              "text": {
+                "fr": "2 - Les compétences",
+                "en": "2 - Skills",
+                "ar": "2 - المهارات"
+              }
+            },
+            {
+              "id": "skills-intro-1",
+              "type": "paragraph",
+              "text": {
+                "fr": "Un bon trader doit :",
+                "en": "A good trader must:",
+                "ar": "يجب على المتداول الجيد أن:"
+              }
+            },
+            {
+              "id": "skills-list-1",
+              "type": "list",
+              "items": {
+                "fr": [
+                  "Avoir une solide expertise technique (analyse des données, mathématiques financières)",
+                  "Maîtriser les outils techniques et fondamentaux",
+                  "Utiliser des indicateurs",
+                  "Gérer efficacement son capital",
+                  "Avoir une bonne psychologie pour gérer le stress et prendre des décisions rapides et efficaces"
+                ],
+                "en": [
+                  "Have solid technical expertise (data analysis, financial mathematics)",
+                  "Master technical and fundamental tools",
+                  "Use indicators",
+                  "Manage capital effectively",
+                  "Have good psychology to manage stress and make fast, effective decisions"
+                ],
+                "ar": [
+                  "امتلاك خبرة تقنية متينة (تحليل البيانات، الرياضيات المالية)",
+                  "إتقان الأدوات التقنية والأساسية",
+                  "استخدام المؤشرات",
+                  "إدارة رأس المال بفعالية",
+                  "امتلاك نفسية جيدة لإدارة الضغط واتخاذ قرارات سريعة وفعّالة"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "III - Marché",
+            "en": "III - Market",
+            "ar": "III - السوق"
+          },
+          "slug": "marche",
+          "content": [
+            {
+              "id": "market-h1",
+              "type": "heading",
+              "text": {
+                "fr": "1 - Les types de marchés",
+                "en": "1 - Types of Markets",
+                "ar": "1 - أنواع الأسواق"
+              }
+            },
+            {
+              "id": "markets-table-1",
+              "type": "table",
+              "headers": {
+                "fr": ["Marché", "Exemples"],
+                "en": ["Market", "Examples"],
+                "ar": ["السوق", "أمثلة"]
+              },
+              "rows": {
+                "fr": [
+                  ["Marché des devises (Forex)", "EUR/USD, USD/JPY"],
+                  ["Marché des actions (Bourse)", "Tunisair, Tesla, Apple"],
+                  ["Marché des matières premières", "Pétrole, Or, Bois"],
+                  ["Marché des cryptomonnaies", "Bitcoin (BTC), Ethereum (ETH)"]
+                ],
+                "en": [
+                  ["Currency market (Forex)", "EUR/USD, USD/JPY"],
+                  ["Stock market (Exchange)", "Tunisair, Tesla, Apple"],
+                  ["Commodities market", "Oil, Gold, Timber"],
+                  ["Cryptocurrency market", "Bitcoin (BTC), Ethereum (ETH)"]
+                ],
+                "ar": [
+                  ["سوق العملات (الفوركس)", "EUR/USD, USD/JPY"],
+                  ["سوق الأسهم (البورصة)", "Tunisair, Tesla, Apple"],
+                  ["سوق السلع", "النفط، الذهب، الخشب"],
+                  ["سوق العملات الرقمية", "بيتكوين (BTC)، إيثريوم (ETH)"]
+                ]
+              }
+            },
+            {
+              "id": "symbols-para-1",
+              "type": "paragraph",
+              "text": {
+                "fr": "Chaque marché contient des symboles :",
+                "en": "Each market contains symbols:",
+                "ar": "كل سوق يحتوي على رموز:"
+              }
+            },
+            {
+              "id": "symbols-list-1",
+              "type": "list",
+              "items": {
+                "fr": [
+                  "EUR : Euro",
+                  "USD : Dollar américain",
+                  "GBP : Livre sterling"
+                ],
+                "en": ["EUR: Euro", "USD: US Dollar", "GBP: British Pound"],
+                "ar": [
+                  "EUR: اليورو",
+                  "USD: الدولار الأمريكي",
+                  "GBP: الجنيه الإسترليني"
+                ]
+              }
+            },
+            {
+              "id": "market-h2",
+              "type": "heading",
+              "text": {
+                "fr": "2 - Les tendances du marché",
+                "en": "2 - Market Trends",
+                "ar": "2 - اتجاهات السوق"
+              }
+            },
+            {
+              "id": "trends-list-1",
+              "type": "list",
+              "items": {
+                "fr": [
+                  "Marché haussier : le prix monte",
+                  "Marché baissier : le prix descend"
+                ],
+                "en": [
+                  "Bull market: the price rises",
+                  "Bear market: the price falls"
+                ],
+                "ar": ["السوق الصاعد: يرتفع السعر", "السوق الهابط: ينخفض السعر"]
+              }
+            },
+            {
+              "id": "market-h3",
+              "type": "heading",
+              "text": {
+                "fr": "3 - Comment déterminer la tendance",
+                "en": "3 - How to Determine the Trend",
+                "ar": "3 - كيفية تحديد الاتجاه"
+              }
+            },
+            {
+              "id": "trend-tools-intro",
+              "type": "paragraph",
+              "text": {
+                "fr": "À l'aide d'outils techniques :",
+                "en": "Using technical tools:",
+                "ar": "باستخدام الأدوات التقنية:"
+              }
+            },
+            {
+              "id": "trend-tools-list",
+              "type": "list",
+              "items": {
+                "fr": [
+                  "Plus hauts et plus bas (structure de marché)",
+                  "Support / Résistance",
+                  "Zones d'offre et de demande",
+                  "Indicateurs techniques",
+                  "Facteurs économiques et politiques",
+                  "Liquidité"
+                ],
+                "en": [
+                  "Higher highs and lower lows (market structure)",
+                  "Support / Resistance",
+                  "Supply and demand zones",
+                  "Technical indicators",
+                  "Economic and political factors",
+                  "Liquidity"
+                ],
+                "ar": [
+                  "القمم والقيعان (هيكل السوق)",
+                  "الدعم / المقاومة",
+                  "مناطق العرض والطلب",
+                  "المؤشرات التقنية",
+                  "العوامل الاقتصادية والسياسية",
+                  "السيولة"
+                ]
+              }
+            },
+            {
+              "id": "market-h4",
+              "type": "heading",
+              "text": {
+                "fr": "4 - Participation au marché",
+                "en": "4 - Market Participation",
+                "ar": "4 - المشاركة في السوق"
+              }
+            },
+            {
+              "id": "broker-para-1",
+              "type": "paragraph",
+              "text": {
+                "fr": "Pour trader, vous devez passer par un intermédiaire appelé broker, qui permet d'ouvrir des positions sur le marché.",
+                "en": "To trade, you must go through an intermediary called a broker, which allows you to open positions on the market.",
+                "ar": "للتداول، يجب المرور عبر وسيط يُسمى بروكر، يتيح فتح مراكز في السوق."
+              }
+            },
+            {
+              "id": "market-h5",
+              "type": "heading",
+              "text": {
+                "fr": "5 - Définition d'un contrat",
+                "en": "5 - Contract Definition",
+                "ar": "5 - تعريف العقد"
+              }
+            },
+            {
+              "id": "contract-para-1",
+              "type": "paragraph",
+              "text": {
+                "fr": "Un contrat est un accord entre deux parties pour acheter ou vendre un actif à un prix et une date déterminés.",
+                "en": "A contract is an agreement between two parties to buy or sell an asset at a determined price and date.",
+                "ar": "العقد هو اتفاقية بين طرفين لشراء أو بيع أصل بسعر وتاريخ محددين."
+              }
+            },
+            {
+              "id": "market-h6",
+              "type": "heading",
+              "text": {
+                "fr": "6 - Types de contrats",
+                "en": "6 - Contract Types",
+                "ar": "6 - أنواع العقود"
+              }
+            },
+            {
+              "id": "contracts-list-1",
+              "type": "list",
+              "items": {
+                "fr": ["Contrat standard", "Mini contrat", "Micro contrat"],
+                "en": ["Standard contract", "Mini contract", "Micro contract"],
+                "ar": ["عقد قياسي", "عقد ميني", "عقد مايكرو"]
+              }
+            },
+            {
+              "id": "pips-para-1",
+              "type": "paragraph",
+              "text": {
+                "fr": "Les gains et pertes sont mesurés en pips :",
+                "en": "Gains and losses are measured in pips:",
+                "ar": "تُقاس الأرباح والخسائر بالنقاط (pips):"
+              }
+            },
+            {
+              "id": "pips-examples-1",
+              "type": "list",
+              "items": {
+                "fr": [
+                  "1.1800 → 1.1801 = +1 pip",
+                  "1.1800 → 1.1810 = +10 pips",
+                  "1.1800 → 1.1799 = -1 pip",
+                  "1.1800 → 1.1790 = -10 pips"
+                ],
+                "en": [
+                  "1.1800 → 1.1801 = +1 pip",
+                  "1.1800 → 1.1810 = +10 pips",
+                  "1.1800 → 1.1799 = -1 pip",
+                  "1.1800 → 1.1790 = -10 pips"
+                ],
+                "ar": [
+                  "1.1800 → 1.1801 = +1 نقطة",
+                  "1.1800 → 1.1810 = +10 نقاط",
+                  "1.1800 → 1.1799 = -1 نقطة",
+                  "1.1800 → 1.1790 = -10 نقاط"
+                ]
+              }
+            },
+            {
+              "id": "market-h7",
+              "type": "heading",
+              "text": {
+                "fr": "7 - Effet de levier",
+                "en": "7 - Leverage",
+                "ar": "7 - الرافعة المالية"
+              }
+            },
+            {
+              "id": "leverage-para-1",
+              "type": "paragraph",
+              "text": {
+                "fr": "L'effet de levier permet d'ouvrir des positions plus importantes que votre capital grâce à un emprunt du broker.",
+                "en": "Leverage allows you to open positions larger than your capital through a loan from the broker.",
+                "ar": "الرافعة المالية تتيح فتح مراكز أكبر من رأس مالك عبر قرض من الوسيط."
+              }
+            },
+            {
+              "id": "market-h8",
+              "type": "heading",
+              "text": {
+                "fr": "8 - Types d'effet de levier",
+                "en": "8 - Types of Leverage",
+                "ar": "8 - أنواع الرافعة المالية"
+              }
+            },
+            {
+              "id": "leverage-table-1",
+              "type": "table",
+              "headers": {
+                "fr": ["Levier", "Capital", "Position effective"],
+                "en": ["Leverage", "Capital", "Effective position"],
+                "ar": ["الرافعة", "رأس المال", "المركز الفعلي"]
+              },
+              "rows": {
+                "fr": [
+                  ["1:10", "1 000 $", "10 000 $"],
+                  ["1:100", "1 000 $", "100 000 $"],
+                  ["1:200", "1 000 $", "200 000 $"]
+                ],
+                "en": [
+                  ["1:10", "$1,000", "$10,000"],
+                  ["1:100", "$1,000", "$100,000"],
+                  ["1:200", "$1,000", "$200,000"]
+                ],
+                "ar": [
+                  ["1:10", "1,000$", "10,000$"],
+                  ["1:100", "1,000$", "100,000$"],
+                  ["1:200", "1,000$", "200,000$"]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

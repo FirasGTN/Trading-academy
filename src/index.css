@@ -1,13 +1,92 @@
-body {
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050a17;
+  --panel: rgba(10, 20, 45, 0.55);
+  --text: #f5f8ff;
+  --muted: #93a9c8;
+  --emerald: #22c55e;
+  --gold: #d4af37;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "brexon";
+  src: url("./assets/fonts/Brexon-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+html,
+body,
+#root {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  background: var(--bg);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070f22;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 999px;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-brand-card border border-brand-border backdrop-blur-xl shadow-card rounded-2xl;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-semibold tracking-tight text-brand-text;
+  }
+
+  .section-copy {
+    @apply text-brand-muted text-base md:text-lg leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-3 rounded-xl font-semibold bg-brand-emerald text-slate-950 shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-5 py-3 rounded-xl font-semibold border border-brand-border bg-white/5 text-brand-text transition-all duration-300 hover:bg-white/10;
+  }
+  .custom-select{
+    @apply text-xs px-2 py-1.5 rounded-lg border border-brand-border bg-brand-card text-brand-muted cursor-pointer outline-none hover:text-brand-text transition-colors
+  }
+  .custom-input-text{
+    @apply text-xs px-3 py-1.5 rounded-lg border transition-colors border-brand-border bg-brand-card text-brand-muted
+  }
+}
+@media screen and (max-width: 768px) {
+  .vi {
+    object-position: var(--pos, 0% 50%) !important;
+  }
 }

@@ -1,70 +1,87 @@
-# Getting Started with Create React App
+# TradeAcademy Pro
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Premium React platform for selling and delivering trading courses with a conversion-focused UI and full Firebase + Cloudinary-ready architecture.
 
-## Available Scripts
+## Tech Stack
 
-In the project directory, you can run:
+- React (functional components)
+- Tailwind CSS
+- Framer Motion
+- Firebase Authentication + Firestore
+- Cloudinary upload service
+- React Router protected routes
+- React Context API for auth state
+- Toast notifications (`react-hot-toast`)
 
-### `npm start`
+## Features Implemented
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Premium dark trading landing page with animated hero, stats, features, featured courses, testimonials, and FAQ.
+- Courses directory with search, category filter, difficulty filter, wishlist, and dynamic Firestore integration.
+- Course details with curriculum, enrollment flow, review submission, and continue-learning actions.
+- Student dashboard with:
+  - My Courses
+  - Progress
+  - Downloads
+  - Profile
+  - Settings
+- Course player with lesson navigation, completion toggles, notes, and resource downloads.
+- Authentication pages:
+  - Login
+  - Register
+  - Forgot Password
+- Admin dashboard with:
+  - Course CRUD
+  - Lesson management
+  - Cloudinary upload modals (thumbnail/video/file)
+  - Users table
+  - Purchases table
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Folder Structure
 
-### `npm test`
+```txt
+src/
+  components/
+  pages/
+  hooks/
+  context/
+  services/
+  layouts/
+  routes/
+  firebase/
+  utils/
+  data/
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Firebase Collections
 
-### `npm run build`
+- `users`: `uid`, `name`, `email`, `role`, `enrolledCourses`, `wishlist`
+- `courses`: `title`, `description`, `price`, `category`, `thumbnail`, `lessons`, `difficulty`, `lessonsCount`
+- `progress`: `userId`, `courseId`, `completedLessons`, `percentComplete`
+- `orders`: `userId`, `courseId`, `paymentStatus`
+- `reviews` and `wishlists` utilities are included as extensions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Environment Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Copy `.env.example` to `.env`.
+2. Fill Firebase values:
+   - `REACT_APP_FIREBASE_API_KEY`
+   - `REACT_APP_FIREBASE_AUTH_DOMAIN`
+   - `REACT_APP_FIREBASE_PROJECT_ID`
+   - `REACT_APP_FIREBASE_STORAGE_BUCKET`
+   - `REACT_APP_FIREBASE_MESSAGING_SENDER_ID`
+   - `REACT_APP_FIREBASE_APP_ID`
+3. Fill Cloudinary values:
+   - `REACT_APP_CLOUDINARY_CLOUD_NAME`
+   - `REACT_APP_CLOUDINARY_UPLOAD_PRESET`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+When Firebase config is missing, the app automatically falls back to demo/mock mode for UI preview.
 
-### `npm run eject`
+## Scripts
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- `npm start` - run dev server
+- `npm run build` - create production build
+- `npm test` - run tests
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Payment Integration Readiness
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Order and enrollment logic is separated in service modules (`orderService`, `courseService`) so Stripe/PayPal can be integrated without touching page-level UI logic.

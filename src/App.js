@@ -1,25 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import { Toaster } from "react-hot-toast";
+import { BrowserRouter } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import AppRoutes from "./routes/AppRoutes";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const App = () => (
+  <AuthProvider>
+    <BrowserRouter>
+      <AppRoutes />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: {
+            background: "#0a1328",
+            color: "#f5f8ff",
+            border: "1px solid rgba(112, 144, 198, 0.3)",
+          },
+          success: {
+            iconTheme: {
+              primary: "#22c55e",
+              secondary: "#050a17",
+            },
+          },
+        }}
+      />
+    </BrowserRouter>
+  </AuthProvider>
+);
 
 export default App;
